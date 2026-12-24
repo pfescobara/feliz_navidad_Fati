@@ -11,16 +11,13 @@
 <meta property="og:title" content="Feliz navidad Fati &lt;3">
 <style>
 html,body{margin:0;height:100%;background:#05060a;overflow:hidden}
-body{display:flex;flex-direction:column;align-items:center}
-#barra{width:100%;height:34px;flex:none;background:#fff;color:#111;font:15px "Segoe UI",system-ui,sans-serif;display:flex;align-items:center;gap:8px;padding:0 12px;box-sizing:border-box}
-#lienzo{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
-canvas{width:min(100vw,calc((100vh - 34px)*1.3333));width:min(100vw,calc((100dvh - 34px)*1.3333));height:auto;aspect-ratio:4/3}
+body{display:flex;align-items:center;justify-content:center}
+canvas{width:min(100vw,133.33vh);width:min(100vw,133.33dvh);height:auto;aspect-ratio:4/3}
 #aviso{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#ffd764;font:15px Georgia,serif;pointer-events:none;transition:opacity .6s}
 </style>
 </head>
 <body>
-<div id="barra"><span></span><span>Feliz navidad Fati &lt;3</span></div>
-<div id="lienzo"><canvas id="c" width="960" height="720"></canvas></div>
+<canvas id="c" width="960" height="720"></canvas>
 <div id="aviso">Toca la pantalla para activar la música ♪</div>
 <audio id="musica" loop preload="auto"><source src="Tchaikovsky___Vals_de_las_Flores_1.mp3"><source src="musica.mp3"></audio>
 <script>
