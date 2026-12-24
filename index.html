@@ -19,10 +19,10 @@ canvas{width:min(100vw,calc((100vh - 34px)*1.3333));width:min(100vw,calc((100dvh
 </style>
 </head>
 <body>
-<div id="barra"><span>🎄</span><span>Feliz navidad Fati &lt;3</span></div>
+<div id="barra"><span></span><span>Feliz navidad Fati &lt;3</span></div>
 <div id="lienzo"><canvas id="c" width="960" height="720"></canvas></div>
 <div id="aviso">Toca la pantalla para activar la música ♪</div>
-<audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+<audio id="musica" loop preload="auto"><source src="Tchaikovsky___Vals_de_las_Flores_1.mp3"><source src="musica.mp3"></audio>
 <script>
 const W=960,H=720,CW=6,CH=8,COLS=W/CW,ROWS=H/CH,VEL=1.8,DENS=6000;
 const RAMP=".:-=+*oxO#%&@",MENSAJE="Feliz navidad Fati";
@@ -301,7 +301,7 @@ function activarMusica(){
   const p=musica.play();
   if(p&&p.then)p.then(()=>{sonando=true;aviso.style.opacity=0}).catch(()=>{aviso.style.opacity=1});
 }
-musica.addEventListener("error",()=>{aviso.textContent="No se encontró musica.mp3";aviso.style.opacity=1});
+musica.querySelector("source:last-child").addEventListener("error",()=>{aviso.textContent="No se encontró el archivo de música";aviso.style.opacity=1});
 ["click","touchend","keydown"].forEach(e=>addEventListener(e,activarMusica));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sonando)musica.play().catch(()=>{})});
 activarMusica();
